@@ -4,17 +4,49 @@ __generated_with = "0.25.2"
 app = marimo.App()
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # GPS to 3D Terrain
+
+    Visualize a **GPX track in 3D on top of a digital elevation model (DEM)**.\
+    Workflow: read the track -> reproject -> crop the DEM -> sample heights -> plot in 3D.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 1. Imports
+    Load all libraries used in this tutorial.
+    """)
+    return
+
+
 @app.cell
 def _():
-    import gpxpy 
+    import marimo as mo
+    import gpxpy
     import pandas as pd
     from pathlib import Path
-    import plotly as pl 
-    import numpy as np 
+    import plotly as pl
+    import numpy as np
     import rasterio
     from rasterio.windows import from_bounds
 
-    return Path, from_bounds, gpxpy, np, pd, pl, rasterio
+    return Path, from_bounds, gpxpy, mo, np, pd, pl, rasterio
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 2. Load the GPX track
+
+    Read the `.gpx` file and collect latitude, longitude, elevation and time of every point into a DataFrame.\
+    If you want to use your own gpx data, save your .gpx data in the data folder and adress the path below accordingly
+    """)
+    return
 
 
 @app.cell
@@ -38,6 +70,19 @@ def _(Path, gpxpy, pd):
     return (track_data,)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 3. Load the DEM
+
+    Open the digital elevation model and print its CRS (should be EPSG:31287).\
+
+    If your path does not lie within styria, you have to use your own DEM. \
+    Save your DEM in the folder data and change the path accordingly
+    """)
+    return
+
+
 @app.cell
 def _(Path, rasterio):
     # Import DEM
@@ -47,13 +92,34 @@ def _(Path, rasterio):
     return (dem,)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 4. Reproject the track
+
+    Convert the track from WGS84 (EPSG:4326) into the DEM's CRS so both share
+    the same coordinate system.
+    """)
+    return
+
+
 @app.cell
 def _(dem, track_data):
-    from pyproj import Transformer 
+    from pyproj import Transformer
     # Addressing CRS
     # gpx data CRS is usually in WGS84. We will convert it to match the DEM-CRS
     transformer = Transformer.from_crs("EPSG:4326", dem.crs, always_xy=True)
     track_data["x"], track_data["y"] = transformer.transform(track_data["lon"], track_data["lat"])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 5. Crop the DEM to the track
+
+    Cut the DEM to the track's bounding box (+200 m buffer) to keep the dataset small.
+    """)
     return
 
 
@@ -76,6 +142,16 @@ def _(dem, from_bounds, track_data):
     return dem_arr, dem_tf
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 6. Sample terrain heights
+
+    Look up the DEM elevation under every track point and store it as `z_dem`.
+    """)
+    return
+
+
 @app.cell
 def _(dem_arr, dem_tf, np, track_data):
     # Get the height information for each point from our track, according to the DEM
@@ -85,6 +161,17 @@ def _(dem_arr, dem_tf, np, track_data):
 
     # Add height value to each track point
     track_data["z_dem"] = dem_arr[rows, cols]
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 7. Visualize in 3D
+
+    Render the terrain as a colored surface and the track as a line floating
+    slightly above it.
+    """)
     return
 
 
