@@ -1,7 +1,7 @@
 [project]
 name = "gps-to-3d-terrain"
 version = "0.1.0"
-description = "Add your description here"
+description = "Create a 3D View of your gpx path"
 readme = "README.md"
 authors = [
     { name = "Tobias", email = "tobi123@live.at" }
