@@ -4,7 +4,7 @@ A short GIS tutorial that visualizes a **GPX track in 3D on top of a digital
 elevation model (DEM)**. One clear idea, one concrete example: the Schöckl loop
 in Styria, Austria.
 
-The goal is to give a everyone the tools to do the same with their own track
+The goal is to give everyone the tools to do the same with their own track
 and DEM.
 
 ## What the tutorial does
