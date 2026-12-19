@@ -1,0 +1,18 @@
+[project]
+name = "gps-to-3d-terrain"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tobias", email = "tobi123@live.at" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "gpxpy>=1.6.2",
+    "marimo>=0.26.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "pyproj>=3.8.0",
+    "rasterio>=1.5.2",
+]

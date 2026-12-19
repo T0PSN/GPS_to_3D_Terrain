@@ -1,0 +1,11 @@
+# Python / Environments
+.venv/
+__pycache__/
+*.pyc
+
+# marimo runtime state
+__marimo__/
+
+# OS
+.DS_Store
+Thumbs.db
